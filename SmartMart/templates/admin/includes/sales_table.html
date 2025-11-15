@@ -1,0 +1,22 @@
+{% if page_obj.object_list %}
+  {% for s in page_obj.object_list %}
+  <tr>
+    <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+    <td>{{ s.order_date|date:"M d, Y" }}</td>
+    <td>{{ s.customer_name }}</td>
+    <td>{{ s.category }}</td>
+    <td>{{ s.sub_category }}</td>
+    <td>{{ s.product_name }}</td>
+    <td>{{ s.quantity }}</td>
+    <td>{{ s.unit_price|floatformat:2 }}</td>
+    <td>{{ s.discount|floatformat:2 }}</td>
+    <td>{{ s.sales|floatformat:2 }}</td>
+    <td>{{ s.profit|floatformat:2 }}</td>
+    <td>{{ s.payment_mode }}</td>
+  </tr>
+  {% endfor %}
+{% else %}
+  <tr>
+    <td colspan="13" class="text-center text-muted py-3">No records found.</td>
+  </tr>
+{% endif %}

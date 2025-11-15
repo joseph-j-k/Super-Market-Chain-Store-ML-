@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMart | Customer Feedback</title>
+
+    <style>
+      /* === Global Reset === */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          Roboto, sans-serif;
+        background: linear-gradient(135deg, #a8c5d1 0%, #8fb4c5 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+      }
+
+      .survey-container {
+        background: #ffffff;
+        border-radius: 20px;
+        max-width: 800px;
+        width: 100%;
+        padding: 45px 50px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+        position: relative;
+        animation: slideIn 0.8s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateY(40px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .survey-header {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .survey-header h2 {
+        color: #2b4b5a;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .survey-header p {
+        color: #4a5568;
+        font-size: 1rem;
+      }
+
+      .survey-question {
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #f7fafc;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        transition: 0.3s ease all;
+      }
+
+      .survey-question:hover {
+        background: #ffffff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .survey-question label {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 12px;
+      }
+
+      .survey-question input[type='radio'] {
+        margin-right: 8px;
+        accent-color: #7a9fb0;
+        transform: scale(1.1);
+      }
+
+      .radio-group label {
+        font-weight: 500;
+        color: #4a5568;
+        margin-right: 20px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .radio-group label:hover {
+        color: #2d3748;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 100px;
+        resize: none;
+        border-radius: 10px;
+        border: 2px solid #e2e8f0;
+        padding: 14px 16px;
+        font-size: 1rem;
+        color: #2d3748;
+        transition: all 0.3s ease;
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: #7a9fb0;
+        box-shadow: 0 0 0 3px rgba(122, 159, 176, 0.2);
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 15px 0;
+        background: linear-gradient(135deg, #7a9fb0, #4f7a8a);
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+      }
+
+      .btn-submit:hover {
+        background: linear-gradient(135deg, #8fb4c5, #6a9ab0);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(122, 159, 176, 0.4);
+      }
+
+      /* === Responsive === */
+      @media (max-width: 768px) {
+        .survey-container {
+          padding: 25px 20px;
+        }
+
+        .survey-header h2 {
+          font-size: 1.6rem;
+        }
+
+        .survey-question label {
+          font-size: 1rem;
+        }
+
+        .btn-submit {
+          font-size: 1rem;
+          padding: 12px 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="survey-container">
+      <div class="survey-header">
+        <h2><i class="fa-solid fa-comments"></i> Feedback for {{ sale.product_name }}</h2>
+        <p>Hi {{ sale.customer_name }}, we’d love to hear your thoughts!</p>
+      </div>
+
+      <form method="post" action="?id={{ sale.id }}">
+        {% csrf_token %}
+
+        <div class="survey-question">
+          <label>1. How easy was it to place your order?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="q1" value="2" checked /> Very Easy</label>
+            <label><input type="radio" name="q1" value="1" /> Somewhat Easy</label>
+            <label><input type="radio" name="q1" value="0" /> Difficult</label>
+          </div>
+        </div>
+
+        <div class="survey-question">
+          <label>2. How would you rate the website design and navigation?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="q2" value="2" checked /> Excellent</label>
+            <label><input type="radio" name="q2" value="1" /> Good</label>
+            <label><input type="radio" name="q2" value="0" /> Needs Improvement</label>
+          </div>
+        </div>
+
+        <div class="survey-question">
+          <label>3. How accurate was the product description?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="q3" value="2" checked /> Very Accurate</label>
+            <label><input type="radio" name="q3" value="1" /> Fairly Accurate</label>
+            <label><input type="radio" name="q3" value="0" /> Misleading</label>
+          </div>
+        </div>
+
+        <div class="survey-question">
+          <label>4. How satisfied are you with delivery time?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="q4" value="2" checked /> On Time</label>
+            <label><input type="radio" name="q4" value="1" /> Slightly Late</label>
+            <label><input type="radio" name="q4" value="0" /> Very Late</label>
+          </div>
+        </div>
+
+        <div class="survey-question">
+          <label>5. Was the product packaging satisfactory?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="q5" value="2" checked /> Excellent</label>
+            <label><input type="radio" name="q5" value="1" /> Average</label>
+            <label><input type="radio" name="q5" value="0" /> Poor</label>
+          </div>
+        </div>
+
+        <div class="survey-question">
+          <label>6. How would you rate the product quality?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="q6" value="2" checked /> Excellent</label>
+            <label><input type="radio" name="q6" value="1" /> Good</label>
+            <label><input type="radio" name="q6" value="0" /> Poor</label>
+          </div>
+        </div>
+
+        <div class="survey-question">
+          <label>7. How would you rate the value for money?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="q7" value="2" checked /> Worth It</label>
+            <label><input type="radio" name="q7" value="1" /> Neutral</label>
+            <label><input type="radio" name="q7" value="0" /> Not Worth</label>
+          </div>
+        </div>
+
+        <div class="survey-question">
+          <label>8. How was your experience with our customer support?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="q8" value="2" checked /> Helpful</label>
+            <label><input type="radio" name="q8" value="1" /> Average</label>
+            <label><input type="radio" name="q8" value="0" /> Unhelpful</label>
+          </div>
+        </div>
+
+        <div class="survey-question">
+          <label>9. Would you recommend SmartMart to others?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="q9" value="2" checked /> Definitely</label>
+            <label><input type="radio" name="q9" value="1" /> Maybe</label>
+            <label><input type="radio" name="q9" value="0" /> No</label>
+          </div>
+        </div>
+
+        <div class="survey-question">
+          <label>10. Any suggestions or comments?</label>
+          <textarea name="comments" placeholder="Write your feedback here..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <i class="fa-solid fa-paper-plane"></i> Submit Feedback
+        </button>
+      </form>
+    </div>
+  </body>
+</html>

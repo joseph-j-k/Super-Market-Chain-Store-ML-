@@ -1,0 +1,100 @@
+{% load static %}
+{% include 'admin/includes/header.html' %}
+
+<style>
+  .profile-card {
+    max-width: 550px;
+    margin: 50px auto;
+    border-radius: 20px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    transition: 0.3s;
+  }
+
+  .profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+
+  .profile-header {
+    background: linear-gradient(135deg, #5e72e4, #825ee4);
+    height: 140px;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+    position: relative;
+  }
+
+  .profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 5px solid white;
+    position: absolute;
+    bottom: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+    object-fit: cover;
+  }
+
+  .profile-body {
+    margin-top: 80px;
+    text-align: center;
+  }
+
+  .profile-body h3 {
+    font-weight: 700;
+    color: #333;
+  }
+
+  .profile-body p {
+    color: #555;
+    font-size: 15px;
+  }
+
+  .profile-details {
+    margin-top: 25px;
+    text-align: left;
+  }
+
+  .profile-details p {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .label {
+    font-weight: 600;
+    color: #444;
+  }
+
+  .btn-edit {
+    margin-top: 25px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+</style>
+
+<div class="profile-card">
+  
+  <!-- Header background -->
+  <div class="profile-header">
+    <img src="{% static 'admin/images/admin.jpg' %}" class="profile-img">
+  </div>
+
+  <!-- Main Profile Content -->
+  <div class="profile-body">
+    <h3>{{ admin.name }}</h3>
+    <p class="text-muted">{{ admin.email }}</p>
+  </div>
+
+  <hr>
+
+  <!-- Details Section -->
+  <div class="profile-details px-3">
+    <p><span class="label">Name:</span> {{ admin.name }}</p>
+    <p><span class="label">Email:</span> {{ admin.email }}</p>
+  </div>
+
+</div>

@@ -1,0 +1,195 @@
+{% load static %} {% include 'admin/includes/header.html' %}
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/chartist/dist/chartist.min.css"
+/>
+<script src="https://cdn.jsdelivr.net/npm/chartist/dist/chartist.min.js"></script>
+<style>
+  /* Donut height */
+  #predictedPieChart {
+    height: 420px !important;
+    width: 420px !important;
+    display: inline-block;
+  }
+
+  /* Container layout */
+  .legend-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  /* Legend box (FULL background color) */
+  .legend-item {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+  }
+
+  /* === MATCH DONUT COLORS EXACTLY === */
+  .legend-item.ct-series-a {
+    background: #ff6b6b !important;
+  }
+  .legend-item.ct-series-b {
+    background: #4ecdc4 !important;
+    color: #00423a;
+  }
+  .legend-item.ct-series-c {
+    background: #45b7d1 !important;
+  }
+  .legend-item.ct-series-d {
+    background: #96ceb4 !important;
+    color: #003b22;
+  }
+  .legend-item.ct-series-e {
+    background: #ffeead !important;
+    color: #4a4a00;
+  }
+  .legend-item.ct-series-f {
+    background: #d4a5a5 !important;
+  }
+  .legend-item.ct-series-g {
+    background: #9b59b6 !important;
+  }
+  .legend-item.ct-series-h {
+    background: #3498db !important;
+  }
+  .legend-item.ct-series-i {
+    background: #e67e22 !important;
+  }
+  .legend-item.ct-series-j {
+    background: #2ecc71 !important;
+  }
+
+  /* Donut slice colors */
+  .ct-series-a .ct-slice-donut {
+    stroke: #ff6b6b;
+  }
+  .ct-series-b .ct-slice-donut {
+    stroke: #4ecdc4;
+  }
+  .ct-series-c .ct-slice-donut {
+    stroke: #45b7d1;
+  }
+  .ct-series-d .ct-slice-donut {
+    stroke: #96ceb4;
+  }
+  .ct-series-e .ct-slice-donut {
+    stroke: #ffeead;
+  }
+  .ct-series-f .ct-slice-donut {
+    stroke: #d4a5a5;
+  }
+  .ct-series-g .ct-slice-donut {
+    stroke: #9b59b6;
+  }
+  .ct-series-h .ct-slice-donut {
+    stroke: #3498db;
+  }
+  .ct-series-i .ct-slice-donut {
+    stroke: #e67e22;
+  }
+  .ct-series-j .ct-slice-donut {
+    stroke: #2ecc71;
+  }
+
+  /* Hover animation */
+  .ct-slice-donut {
+    transition: all 0.3s ease-in-out;
+  }
+  .ct-slice-donut:hover {
+    stroke-width: 45px;
+    opacity: 0.9;
+  }
+</style>
+
+<div class="content">
+  <div class="container-fluid">
+    <!-- ========== PREDICTED SALES SUMMARY ========== -->
+    <div class="row mt-4">
+      <div class="col-md-12">
+        <h4 class="title text-center text-primary mb-3">
+          📈 SmartMart Predicted Sales Summary
+        </h4>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-3 shadow-sm text-center">
+          <div class="icon-big icon-success text-center mb-2">
+            <i class="ti-stats-up"></i>
+          </div>
+          <h6>Average Predicted Sales</h6>
+          <h3 class="text-success">₹{{ avg_predicted }}</h3>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-3 shadow-sm text-center">
+          <div class="icon-big icon-info text-center mb-2">
+            <i class="ti-crown"></i>
+          </div>
+          <h6>Highest Predicted Sale</h6>
+          <h3 class="text-info">₹{{ max_predicted }}</h3>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-3 shadow-sm text-center">
+          <div class="icon-big icon-danger text-center mb-2">
+            <i class="ti-arrow-down"></i>
+          </div>
+          <h6>Lowest Predicted Sale</h6>
+          <h3 class="text-danger">₹{{ min_predicted }}</h3>
+        </div>
+      </div>
+    </div>
+    <!-- END PREDICTION SUMMARY -->
+
+    <!-- ========== TOP 10 CATEGORY DONUT CHART ========== -->
+    <div class="card mt-4">
+      <div class="header">
+        <h4 class="title">
+          Top 10 Categories by Predicted Sales (Donut Chart)
+        </h4>
+      </div>
+
+      <div class="content">
+        <div class="legend-container">
+          <!-- LEFT SIDE FULL COLOR LEGENDS -->
+          <div class="legend-list">
+            {% for series_letter, item in legend_series %}
+            <div class="legend-item ct-series-{{ series_letter }}">
+              {{ item.0 }} — {{ item.1 }}%
+            </div>
+            {% endfor %}
+          </div>
+
+          <!-- DONUT CHART -->
+          <div id="predictedPieChart" class="ct-chart"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Your other chart and analytics rows continue here -->
+  </div>
+</div>
+
+<!-- ========== REAL CHARTIST SCRIPT ========== -->
+<script>
+  var pieData = {
+    labels: {{ pie_labels|safe }},
+    series: {{ pie_values|safe }}
+  };
+
+  new Chartist.Pie('#predictedPieChart', pieData, {
+    donut: true,
+    donutWidth: 70,
+    showLabel: false,
+    chartPadding: 20
+  });
+</script>
+
+{% include 'admin/includes/footer.html' %}

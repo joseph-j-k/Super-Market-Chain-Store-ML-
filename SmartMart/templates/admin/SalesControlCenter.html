@@ -1,0 +1,323 @@
+{% load static %} {% include 'admin/includes/header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+
+      .card {
+        max-width: 95%;
+        margin: 20px auto;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header h4 {
+        font-weight: 700;
+        color: #343a40;
+      }
+
+      /* ================= FILTER BAR ================= */
+      .filter-bar {
+        margin: 15px 0 25px 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .filter-bar input {
+        padding: 7px 10px;
+        border-radius: 6px;
+        border: 1px solid #ced4da;
+        font-size: 14px;
+        min-width: 160px;
+      }
+
+      .btn-filter {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .btn-filter:hover {
+        background: #0056b3;
+      }
+
+      /* ---------- Action Buttons ---------- */
+      .action-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn {
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 500;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+        border: none;
+        margin-right: 8px;
+      }
+
+      .btn-edit {
+        background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(66, 153, 225, 0.3);
+      }
+
+      .btn-edit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+      }
+
+      .btn-delete {
+        background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(245, 101, 101, 0.3);
+      }
+
+      .btn-delete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(245, 101, 101, 0.4);
+      }
+
+      /* ================= TABLE STYLING ================= */
+      .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 10px;
+      }
+
+      .table {
+        margin-bottom: 0;
+        font-size: 14px;
+        border-collapse: collapse;
+        white-space: nowrap;
+      }
+
+      .table th,
+      .table td {
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+
+      .table td.text-start {
+        text-align: left !important;
+      }
+
+      .table thead th {
+        background-color: #f1f3f5;
+        font-weight: 600;
+        color: #343a40;
+      }
+
+      tr:hover {
+        background-color: #f9fafc;
+      }
+
+      .btn-sm {
+        font-size: 13px;
+        border-radius: 20px;
+        padding: 3px 10px;
+      }
+
+      .pagination {
+        margin-top: 20px;
+      }
+
+      .pagination .page-link {
+        color: #007bff;
+        border-radius: 6px;
+      }
+
+      .pagination .page-item.active .page-link {
+        background-color: #007bff;
+        border-color: #007bff;
+      }
+
+      .loading-spinner {
+        display: none;
+        text-align: center;
+        margin: 15px 0;
+        color: #007bff;
+      }
+
+      @media (max-width: 992px) {
+        .filter-bar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .filter-bar input {
+          width: 100%;
+        }
+        .table th,
+        .table td {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="content">
+      <div class="card">
+        <!-- ================= HEADER ================= -->
+        <div class="header p-4 border-bottom bg-white">
+          <h4 class="title">{{ title }}</h4>
+        </div>
+
+        <!-- ================= FILTER BAR ================= -->
+        <div class="content p-4 bg-white">
+          <div class="filter-bar">
+            <input type="text" id="customer_name" placeholder="Customer Name" />
+            <input type="text" id="product" placeholder="Product" />
+
+            <div
+              class="date-range-group"
+              style="display: flex; align-items: center; gap: 8px"
+            >
+              <label for="date_from" style="margin: 0">From:</label>
+              <input type="date" id="date_from" style="min-width: 160px" />
+              <label for="date_to" style="margin-left: 5px; margin-right: 3px"
+                >To:</label
+              >
+              <input type="date" id="date_to" style="min-width: 160px" />
+            </div>
+
+            <button id="applyFilters" class="btn-filter">Apply</button>
+            <button
+              id="clearFilters"
+              class="btn-filter"
+              style="background: #6c757d"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= LOADING SPINNER ================= -->
+        <div class="loading-spinner" id="loading">
+          <i class="fa fa-spinner fa-spin"></i> Loading data...
+        </div>
+
+        <!-- ================= SALES TABLE ================= -->
+        <div class="table-responsive">
+          <table class="table table-striped align-middle table-bordered">
+            <thead class="table-light text-center">
+              <tr>
+                <th style="width: 3%">#</th>
+                <th style="width: 8%">Order Date</th>
+                <th style="width: 10%">Customer Name</th>
+                <th style="width: 8%">Category</th>
+                <th style="width: 10%">Sub-Category</th>
+                <th style="width: 18%">Product Name</th>
+                <th style="width: 5%">Qty</th>
+                <th style="width: 8%">Unit Price</th>
+                <th style="width: 6%">Discount</th>
+                <th style="width: 8%">Sales</th>
+                <th style="width: 8%">Profit</th>
+                <th style="width: 8%">Payment Mode</th>
+              </tr>
+            </thead>
+            <tbody id="salesData">
+              {% include 'admin/includes/sales_table.html' %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ================= PAGINATION ================= -->
+        <div id="paginationContainer">
+          {% include 'admin/includes/sales_pagination.html' %}
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+      const LIST_URL = "{% url 'adminapp:ecommerce_sales_list' %}";
+
+      function currentFilters(page = 1) {
+        return {
+          customer_name: $("#customer_name").val(),
+          product: $("#product").val(),
+          date_from: $("#date_from").val(),
+          date_to: $("#date_to").val(),
+          page: page,
+        };
+      }
+
+      function fetchData(page = 1) {
+        $("#loading").show();
+
+        $.ajax({
+          url: LIST_URL,
+          type: "GET",
+          data: currentFilters(page),
+          headers: { "X-Requested-With": "XMLHttpRequest" },
+          success: function (response) {
+            $("#salesData").fadeOut(150, function () {
+              $(this).html(response.table_html).fadeIn(150);
+            });
+            $("#paginationContainer").html(response.pagination_html);
+            $("#loading").hide();
+          },
+          error: function (xhr) {
+            console.error("AJAX Error:", xhr.responseText);
+            $("#loading").hide();
+            alert("⚠️ Something went wrong. Please try again.");
+          },
+        });
+      }
+
+      // ========== Filter Triggers ==========
+      $("#applyFilters").on("click", function () {
+        fetchData(1);
+      });
+
+      $("#clearFilters").on("click", function () {
+        $("#customer_name, #product, #date_from, #date_to").val("");
+        fetchData(1);
+      });
+
+      $("#customer_name, #product").on("keyup", function () {
+        clearTimeout(window.typingTimer);
+        window.typingTimer = setTimeout(() => fetchData(1), 400);
+      });
+
+      $("#date_from, #date_to").on("change", function () {
+        fetchData(1);
+      });
+
+      $(document).on("click", ".pagination a.page-link", function (e) {
+        e.preventDefault();
+        const page = $(this).data("page");
+        if (page) fetchData(page);
+      });
+    </script>
+
+    {% include 'admin/includes/footer.html' %}
+  </body>
+</html>

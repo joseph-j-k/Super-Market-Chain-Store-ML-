@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Survey | SmartMart</title>
+</head>
+<body>
+  <h2>Survey for {{ booking.product_name }}</h2>
+  <p>Hi {{ booking.user.name }}, please rate your booking experience.</p>
+
+  <form method="POST">
+    {% csrf_token %}
+    <label>Rating (1–5):</label>
+    <input type="number" name="rating" min="1" max="5" required><br><br>
+
+    <label>Comments:</label><br>
+    <textarea name="comments" rows="4" cols="40"></textarea><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

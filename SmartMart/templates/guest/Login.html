@@ -1,0 +1,488 @@
+{% load static %} {% include 'main/includes/header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SupermartTK | Login</title>
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #16a34a;
+        --primary-hover: #15803d;
+        --danger: #dc2626;
+        --bg-gradient: linear-gradient(120deg, #f0fdf4, #dcfce7);
+        --glass-bg: rgba(255, 255, 255, 0.94);
+        --text-dark: #1f2937;
+        --text-muted: #6b7280;
+        --radius: 14px;
+        --shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg-gradient);
+        color: var(--text-dark);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      .main-content {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 1rem;
+        background: linear-gradient(120deg, #f0fdf4, #dcfce7);
+        margin-top: 80px;
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--glass-bg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 2rem;
+        backdrop-filter: blur(16px);
+        text-align: center;
+        transition: all 0.35s ease;
+      }
+
+      .logo-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 16px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-hover)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin: 0 auto 1rem;
+        box-shadow: 0 10px 20px rgba(22, 163, 74, 0.25);
+        animation: float 3s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      h1 {
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+      }
+
+      p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .form-group {
+        margin-top: 1.4rem;
+        text-align: left;
+      }
+
+      .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border: 1.8px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 0.6rem 0.8rem;
+        transition: border 0.3s ease, box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      .input-wrapper i {
+        color: var(--text-muted);
+        font-size: 1rem;
+        margin-right: 0.6rem;
+      }
+
+      .input-wrapper input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 0.95rem;
+        background: transparent;
+        padding: 0.5rem 0;
+      }
+
+      .valid-input {
+        border-color: var(--primary) !important;
+        background-color: #ecfdf5 !important;
+        box-shadow: 0 0 8px rgba(22, 163, 74, 0.3);
+      }
+
+      .invalid-input {
+        border-color: var(--danger) !important;
+        background-color: #fef2f2 !important;
+        box-shadow: 0 0 8px rgba(220, 38, 38, 0.25);
+      }
+
+      .input-status {
+        position: absolute;
+        right: 0.7rem;
+        font-size: 1rem;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.3s ease;
+      }
+
+      .input-status.show {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .validation-msg {
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+        margin-left: 0.3rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .btn-login {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-hover)
+        );
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        margin-top: 1.2rem;
+        transition: all 0.4s ease;
+        box-shadow: 0 6px 18px rgba(22, 163, 74, 0.3);
+      }
+
+      .btn-login.success {
+        background: linear-gradient(135deg, #10b981, #059669);
+        animation: successPulse 0.8s ease forwards;
+      }
+
+      @keyframes successPulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 rgba(16, 185, 129, 0.3);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 rgba(16, 185, 129, 0.3);
+        }
+      }
+
+      .login-link {
+        text-align: center;
+        margin-top: 1.2rem;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      .login-link a {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      /* 🌈 Toast — Top-Right Placement */
+      .toast-container {
+        position: fixed;
+        top: 25px;
+        right: 25px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+        pointer-events: none;
+      }
+
+      .toast {
+        min-width: 270px;
+        max-width: 320px;
+        background: #fff;
+        color: #1f2937;
+        padding: 0.9rem 1.4rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        opacity: 0;
+        transform: translateX(40px);
+        transition: all 0.45s ease;
+        pointer-events: auto;
+        backdrop-filter: blur(8px);
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .toast.success {
+        border-left: 6px solid #16a34a;
+        background: #f0fdf4;
+        color: #065f46;
+        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+      }
+
+      .toast.error {
+        border-left: 6px solid #dc2626;
+        background: #fef2f2;
+        color: #7f1d1d;
+        box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
+      }
+
+      .toast i {
+        font-size: 1.2rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="main-content">
+      <div class="login-card">
+        <div class="header-section">
+          <div class="logo-icon"><i class="fas fa-sign-in-alt"></i></div>
+          <h1>Welcome Back!</h1>
+          <p>Login to continue shopping with Supermart</p>
+        </div>
+
+        <form id="loginForm" method="POST">
+          {% csrf_token %}
+          <div class="form-group">
+            <div class="input-wrapper">
+              <i class="fas fa-envelope"></i>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="Email address"
+                required
+              />
+              <i class="input-status" id="emailStatus"></i>
+            </div>
+            <div id="emailMsg" class="validation-msg"></div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                name="password"
+                id="password"
+                placeholder="Password"
+                required
+              />
+              <i class="input-status" id="passwordStatus"></i>
+            </div>
+            <div id="passMsg" class="validation-msg"></div>
+          </div>
+
+          <button type="submit" class="btn-login" id="loginBtn">Login</button>
+          <div class="login-link">
+            Don’t have an account?
+            <a href="{% url 'guestapp:register' %}">Create one</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const emailField = document.getElementById("email");
+      const passwordField = document.getElementById("password");
+      const emailMsg = document.getElementById("emailMsg");
+      const passMsg = document.getElementById("passMsg");
+      const emailStatus = document.getElementById("emailStatus");
+      const passwordStatus = document.getElementById("passwordStatus");
+      const loginBtn = document.getElementById("loginBtn");
+      const form = document.getElementById("loginForm");
+
+      // 🌈 Toast — Top-Right Placement
+      function showToast(message, type = "success") {
+        let container = document.querySelector(".toast-container");
+        if (!container) {
+          container = document.createElement("div");
+          container.className = "toast-container";
+          document.body.appendChild(container);
+        }
+
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+          <i class="fas ${
+            type === "success" ? "fa-check-circle" : "fa-times-circle"
+          }"></i>
+          ${message}
+        `;
+        container.appendChild(toast);
+
+        setTimeout(() => toast.classList.add("show"), 100);
+        setTimeout(() => {
+          toast.classList.remove("show");
+          setTimeout(() => toast.remove(), 400);
+        }, 3000);
+      }
+
+      // ✅ Live Email Validation
+      emailField.addEventListener("input", () => {
+        const email = emailField.value.trim();
+        if (!email) {
+          emailField.parentNode.classList.remove(
+            "valid-input",
+            "invalid-input"
+          );
+          emailStatus.classList.remove("show");
+          emailMsg.textContent = "";
+          return;
+        }
+
+        fetch(`/guest/validate-email/?email=${encodeURIComponent(email)}`)
+          .then((res) => res.json())
+          .then((data) => {
+            emailStatus.classList.add("show");
+            if (data.exists) {
+              emailField.parentNode.classList.add("valid-input");
+              emailField.parentNode.classList.remove("invalid-input");
+              emailMsg.style.color = "#16a34a";
+              emailMsg.textContent = "✓ Email found";
+              emailStatus.className = "fas fa-check-circle input-status show";
+              emailStatus.style.color = "#16a34a";
+            } else {
+              emailField.parentNode.classList.add("invalid-input");
+              emailField.parentNode.classList.remove("valid-input");
+              emailMsg.style.color = "#dc2626";
+              emailMsg.textContent = "✗ Email not registered";
+              emailStatus.className = "fas fa-times-circle input-status show";
+              emailStatus.style.color = "#dc2626";
+            }
+          });
+      });
+
+      // ✅ Live Password Validation
+      passwordField.addEventListener("input", () => {
+        const email = emailField.value.trim();
+        const password = passwordField.value.trim();
+        if (!password || !email) {
+          passwordField.parentNode.classList.remove(
+            "valid-input",
+            "invalid-input"
+          );
+          passwordStatus.classList.remove("show");
+          passMsg.textContent = "";
+          return;
+        }
+
+        fetch(
+          `/guest/validate-password/?email=${encodeURIComponent(
+            email
+          )}&password=${encodeURIComponent(password)}`
+        )
+          .then((res) => res.json())
+          .then((data) => {
+            passwordStatus.classList.add("show");
+            if (data.valid) {
+              passwordField.parentNode.classList.add("valid-input");
+              passwordField.parentNode.classList.remove("invalid-input");
+              passMsg.style.color = "#16a34a";
+              passMsg.textContent = "✓ Password correct";
+              passwordStatus.className =
+                "fas fa-check-circle input-status show";
+              passwordStatus.style.color = "#16a34a";
+            } else {
+              passwordField.parentNode.classList.add("invalid-input");
+              passwordField.parentNode.classList.remove("valid-input");
+              passMsg.style.color = "#dc2626";
+              passMsg.textContent = "✗ Incorrect password";
+              passwordStatus.className =
+                "fas fa-times-circle input-status show";
+              passwordStatus.style.color = "#dc2626";
+            }
+          });
+      });
+
+      // ✅ Login Submission
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        loginBtn.disabled = true;
+        loginBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+
+        fetch("{% url 'guestapp:ajax_login' %}", {
+          method: "POST",
+          headers: { "X-CSRFToken": formData.get("csrfmiddlewaretoken") },
+          body: formData,
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.status === "success") {
+              loginBtn.innerHTML =
+                '<i class="fas fa-check-circle"></i> Logged in!';
+              loginBtn.classList.add("success");
+              showToast(`Welcome back, ${data.name}! 🎉`, "success");
+              setTimeout(() => {
+                if (data.role === "admin") {
+                  window.location.href = "{% url 'adminapp:dashboard' %}";
+                }
+              }, 1500);
+            } else {
+              loginBtn.innerHTML = "Login";
+              loginBtn.disabled = false;
+              showToast("Invalid email or password ❌", "error");
+            }
+          })
+          .catch(() => {
+            loginBtn.innerHTML = "Login";
+            loginBtn.disabled = false;
+            showToast("Server error. Please try again!", "error");
+          });
+      });
+    </script>
+  </body>
+</html>
+{% include 'main/includes/footer.html' %}

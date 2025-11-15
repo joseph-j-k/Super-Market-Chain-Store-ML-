@@ -1,0 +1,227 @@
+{% load static %}
+{% include 'admin/includes/header.html' %}
+
+<!-- ====================
+     PAGE STYLING
+==================== -->
+<style>
+  body {
+    background-color: #eef1f7;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .dashboard-wrapper {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+  }
+
+  .page-title {
+    font-weight: 700;
+    font-size: 34px;
+    text-align: center;
+    margin: 10px 0 25px 0;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .chart-header {
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+
+  .card-modern {
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    border: none;
+    background: white;
+    transition: 0.3s ease;
+    margin-bottom: 40px;
+  }
+
+  .card-modern:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  }
+
+  .chart-box {
+    height: 350px;
+    width: 100%;
+    padding: 10px;
+  }
+
+  /* Custom PIE legend */
+  .custom-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  .custom-legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    background: #ffffff;
+    padding: 6px 12px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: 0.2s ease;
+  }
+
+  .custom-legend-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 16px rgba(0,0,0,0.12);
+  }
+
+  .legend-color-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const chartColors = [
+    "#ff6384", "#36a2eb", "#ffcd56", "#4bc0c0",
+    "#9966ff", "#ff9f40", "#c9cbcf", "#ff6b6b",
+    "#6bcb77", "#4d96ff"
+  ];
+</script>
+
+
+<!-- ====================
+     DASHBOARD PAGE CONTENT
+==================== -->
+<div class="dashboard-wrapper">
+
+  <div class="page-title">Sales Analytics Dashboard</div>
+
+  <!-- =======================
+       CHART 1
+  ======================== -->
+  <h4 class="chart-header">Chart 1: Weekly Sales (Top 10 Products)</h4>
+
+  <div class="card-modern">
+    <div class="chart-box">
+      <canvas id="weeklyChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    new Chart(document.getElementById('weeklyChart'), {
+        type: 'bar',
+        data: {
+            labels: {{ weekly_labels|safe }},
+            datasets: [
+                {
+                    label: 'Weekday Sales',
+                    data: {{ weekday_values|safe }},
+                    backgroundColor: '#4d96ff'
+                },
+                {
+                    label: 'Weekend Sales',
+                    data: {{ weekend_values|safe }},
+                    backgroundColor: '#6bcb77'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+  </script>
+
+
+
+  <!-- =======================
+       CHART 2 — PIE
+  ======================== -->
+  <h4 class="chart-header">Chart 2: Category-wise Sales (Top 10 Products)</h4>
+
+  <div class="card-modern">
+    <div class="chart-box">
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <div id="pieLegend" class="custom-legend"></div>
+  </div>
+
+  <script>
+    const pieChart = new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: {{ pie_labels|safe }},
+            datasets: [{
+                data: {{ pie_values|safe }},
+                backgroundColor: chartColors
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    // Custom Legend
+    const pieLegendContainer = document.getElementById("pieLegend");
+
+    {{ pie_labels|safe }}.forEach((label, i) => {
+        const value = {{ pie_values|safe }}[i];
+        const color = chartColors[i];
+
+        pieLegendContainer.innerHTML += `
+          <div class="custom-legend-item">
+            <div class="legend-color-box" style="background:${color}"></div>
+            <span><strong>${label}</strong>: ${value}</span>
+          </div>
+        `;
+    });
+  </script>
+
+
+
+  <!-- =======================
+       CHART 3 — LINE
+  ======================== -->
+  <h4 class="chart-header">Chart 3: Daily Sales Trend (Top 10 Products)</h4>
+
+  <div class="card-modern">
+    <div class="chart-box">
+      <canvas id="lineChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+            labels: {{ line_labels|safe }},
+            datasets: [{
+                label: "Total Daily Sales (Top 10 Products)",
+                data: {{ line_values|safe }},
+                borderColor: '#36a2eb',
+                backgroundColor: 'rgba(54,162,235,0.12)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.35
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { 
+                legend: { position: 'bottom', labels: { font: { size: 14 } } } 
+            },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+  </script>
+
+</div>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>District</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f0f9ff;
+        min-height: 100vh;
+        padding: 40px 20px;
+        position: relative;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      h1 {
+        text-align: center;
+        color: #0c4a6e;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        text-shadow: 2px 2px 4px rgba(56, 189, 248, 0.2);
+        font-weight: 700;
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 1;
+        animation: fadeInDown 0.6s ease;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      form {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      table {
+        width: 100%;
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(14, 165, 233, 0.15);
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 50px;
+        animation: fadeInUp 0.6s ease;
+        border: 1px solid rgba(56, 189, 248, 0.1);
+      }
+
+      table tr td {
+        padding: 20px 25px;
+        border: none;
+        color: #2d3748;
+        font-size: 1rem;
+      }
+
+      table tr:first-child td {
+        background: #38bdf8;
+        color: #ffffff;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-size: 0.85rem;
+        padding: 18px 25px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+      }
+
+      table tr:not(:first-child) {
+        transition: all 0.3s ease;
+      }
+
+      table tr:not(:first-child):hover {
+        background: #f0f9ff;
+        transform: scale(1.01);
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 14px 18px;
+        border: 2px solid #bae6fd;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+        background: #f0f9ff;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #38bdf8;
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+        background: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      input[type="submit"] {
+        background: #38bdf8;
+        color: #ffffff;
+        border: none;
+        padding: 16px 50px;
+        border-radius: 30px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        box-shadow: 0 10px 30px rgba(56, 189, 248, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+
+      input[type="submit"]::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s ease;
+      }
+
+      input[type="submit"]:hover::before {
+        left: 100%;
+      }
+
+      input[type="submit"]:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 40px rgba(56, 189, 248, 0.6);
+        background: #0ea5e9;
+      }
+
+      input[type="submit"]:active {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
+      }
+
+      /* Form table specific styles */
+      form > table:first-of-type {
+        background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      }
+
+      form > table:first-of-type tr td:first-child {
+        background: #bae6fd;
+        color: #075985;
+        font-weight: 700;
+        width: 180px;
+        border-right: 4px solid #38bdf8;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 0.95rem;
+      }
+
+      form > table:first-of-type tr:first-child td {
+        background: #bae6fd;
+        color: #075985;
+      }
+
+      form > table:first-of-type tr td:last-child {
+        background: #ffffff;
+      }
+
+      /* View table styles */
+      form > table:last-of-type {
+        margin-top: 30px;
+      }
+
+      form > table:last-of-type tr:nth-child(even):not(:first-child) {
+        background: #fafafa;
+      }
+
+      /* Responsive design */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 1.8rem;
+          margin-bottom: 25px;
+        }
+
+        table tr td {
+          padding: 15px 18px;
+          font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="submit"] {
+          font-size: 0.95rem;
+        }
+
+        input[type="submit"] {
+          padding: 14px 40px;
+        }
+
+        form > table:first-of-type tr td:first-child {
+          width: 120px;
+        }
+      }
+
+      /* Section spacing */
+      form > h1:nth-of-type(2) {
+        margin-top: 70px;
+      }
+
+      /* Add decorative elements */
+      table::after {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: #38bdf8;
+        border-radius: 16px;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      table:hover::after {
+        opacity: 0.1;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Add District</h1>
+    <form method="post">
+      <table border="1" align="center">
+        <tr>
+          <td>District</td>
+          <td>
+            <input
+              type="text"
+              name="txt_district"
+              id="txt_district"
+              placeholder="Enter district name"
+            />
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" align="center">
+            <input
+              type="submit"
+              name="btnSubmit"
+              id="btnSubmit"
+              value="Add District"
+            />
+          </td>
+        </tr>
+      </table>
+      <h1>View District</h1>
+      <table border="1" align="center">
+        <tr>
+          <td>#</td>
+          <td>District</td>
+          <td>Action</td>
+        </tr>
+      </table>
+    </form>
+  </body>
+</html>

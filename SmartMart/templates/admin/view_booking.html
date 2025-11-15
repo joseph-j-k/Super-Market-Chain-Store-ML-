@@ -1,0 +1,59 @@
+{% load static %}
+{% include 'admin/includes/header.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMart | View Bookings</title>
+  </head>
+  <body class="bg-light">
+    <div class="container mt-5">
+      <h3 class="text-center mb-4 fw-bold">All Bookings</h3>
+
+      {% if bookings %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle shadow-sm bg-white">
+          <thead class="table-primary text-center">
+            <tr>
+              <th>#</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Sub Category</th>
+              <th>Qty</th>
+              <th>Unit Price</th>
+              <th>Sales (₹)</th>
+              <th>Discount (%)</th>
+              <th>Profit (₹)</th>
+              <th>Date</th>
+              <th>Predicted Sales</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in bookings %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ b.customer_name }}</td>
+              <td>{{ b.product_name }}</td>
+              <td>{{ b.category }}</td>
+              <td>{{ b.sub_category }}</td>
+              <td>{{ b.quantity }}</td>
+              <td>₹{{ b.unit_price }}</td>
+              <td>₹{{ b.sales }}</td>
+              <td>{{ b.discount }}%</td>
+              <td>₹{{ b.profit }}</td>
+              <td>{{ b.order_date|date:"d M Y" }}</td>
+              <td>₹{{ b.predicted_sales }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="alert alert-info text-center">No bookings yet.</div>
+      {% endif %}
+    </div>
+  </body>
+</html>

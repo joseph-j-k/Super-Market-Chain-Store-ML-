@@ -1,0 +1,583 @@
+{% load static %} {% include 'main/includes/header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SupermartTK | Create Account</title>
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+      :root {
+        --primary: #16a34a;
+        --primary-hover: #15803d;
+        --danger: #dc2626;
+        --warning: #eab308;
+        --success: #16a34a;
+        --glass-bg: rgba(255, 255, 255, 0.94);
+        --text-dark: #1f2937;
+        --text-muted: #6b7280;
+        --radius: 14px;
+        --shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(120deg, #f0fdf4, #dcfce7);
+        color: var(--text-dark);
+      }
+
+      .main-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        padding: 2rem 1rem;
+        margin-top: 35px;
+      }
+
+      .register-card {
+        width: 100%;
+        max-width: 480px;
+        background: var(--glass-bg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 2.2rem;
+        overflow-y: auto;
+        max-height: 78vh;
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: var(--primary) #e5e7eb; /* Firefox */
+      }
+
+      /* ✅ Custom Scrollbar (WebKit Browsers) */
+      .register-card::-webkit-scrollbar {
+        width: 10px;
+      }
+      .register-card::-webkit-scrollbar-track {
+        background: #f0fdf4;
+        border-radius: 10px;
+      }
+      .register-card::-webkit-scrollbar-thumb {
+        background: linear-gradient(
+          180deg,
+          var(--primary),
+          var(--primary-hover)
+        );
+        border-radius: 10px;
+      }
+      .register-card::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-hover);
+      }
+
+      /* ✅ For textarea scrolls */
+      textarea::-webkit-scrollbar {
+        width: 8px;
+      }
+      textarea::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 6px;
+      }
+      textarea::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-hover);
+      }
+
+      .logo-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-hover)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin: 0 auto 1rem;
+        box-shadow: 0 10px 20px rgba(22, 163, 74, 0.25);
+      }
+
+      .header-section {
+        text-align: center;
+        margin-bottom: 1.8rem;
+      }
+
+      #typingText {
+        font-size: 1.7rem;
+        font-weight: 700;
+      }
+
+      #subTypingText {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        min-height: 22px;
+      }
+
+      .form-group {
+        margin-bottom: 1.2rem;
+      }
+
+      .input-wrapper {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 0.4rem 0.8rem;
+        position: relative;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .input-wrapper i {
+        color: var(--text-muted);
+        margin-right: 0.6rem;
+      }
+
+      .input-wrapper input,
+      .input-wrapper select {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 0.95rem;
+        background: transparent;
+      }
+
+      /* ✅ Fixed alignment for textarea and icon */
+      .input-wrapper textarea {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 0.95rem;
+        background: transparent;
+        padding-top: 10px;
+        min-height: 42px;
+        resize: none;
+        line-height: 1.4;
+      }
+
+      .validation-icon {
+        position: absolute;
+        right: 10px;
+        font-size: 1rem;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: all 0.25s ease;
+      }
+
+      .validation-icon.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .validation-icon.valid {
+        color: var(--success);
+      }
+
+      .validation-icon.invalid {
+        color: var(--danger);
+      }
+
+      .password-strength {
+        height: 6px;
+        border-radius: 6px;
+        background: #e5e7eb;
+        margin-top: 6px;
+        overflow: hidden;
+      }
+
+      .password-strength span {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: var(--danger);
+        transition: width 0.4s ease, background 0.4s ease;
+      }
+
+      .btn-register {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-hover)
+        );
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 1rem;
+        box-shadow: 0 6px 18px rgba(22, 163, 74, 0.3);
+      }
+
+      .login-link {
+        text-align: center;
+        margin-top: 1rem;
+      }
+
+      /* ✅ Toast */
+      .toast-message {
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--success),
+          var(--primary-hover)
+        );
+        color: #fff;
+        padding: 1rem 1.4rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        box-shadow: 0 8px 25px rgba(22, 163, 74, 0.35);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 2000;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+        pointer-events: none;
+      }
+
+      .toast-message.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .toast-message i {
+        font-size: 1.1rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ✅ Toast -->
+    <div id="toastMessage" class="toast-message">
+      <i class="fas fa-check-circle"></i>
+      <span id="toastText"></span>
+    </div>
+
+    <div class="main-content">
+      <div class="register-card">
+        <div class="header-section">
+          <div class="logo-icon"><i class="fas fa-user-plus"></i></div>
+          <h1 id="typingText"></h1>
+          <p id="subTypingText"></p>
+        </div>
+
+        <form id="registerForm" method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <!-- Full Name -->
+          <div class="form-group">
+            <label>Full Name</label>
+            <div class="input-wrapper">
+              <i class="fas fa-user"></i>
+              <input type="text" id="fullname" name="fullname" required />
+              <span class="validation-icon"></span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label>Email</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="email" name="email" required />
+              <span class="validation-icon"></span>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label>Phone</label>
+            <div class="input-wrapper">
+              <i class="fas fa-phone"></i>
+              <input type="tel" id="phone" name="phone" required />
+              <span class="validation-icon"></span>
+            </div>
+          </div>
+
+          <!-- Username -->
+          <div class="form-group">
+            <label>Username</label>
+            <div class="input-wrapper">
+              <i class="fas fa-user-tag"></i>
+              <input type="text" id="username" name="username" required />
+              <span class="validation-icon"></span>
+            </div>
+          </div>
+
+          <!-- District -->
+          <div class="form-group">
+            <label>District</label>
+            <div class="input-wrapper">
+              <i class="fas fa-location-dot"></i>
+              <select
+                id="selDistrict"
+                name="selDistrict"
+                required
+                onchange="getPlace(this.value)"
+              >
+                <option value="">Select District</option>
+                {% for d in districts %}
+                <option value="{{ d.id }}">{{ d.district_name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <!-- Place -->
+          <div class="form-group">
+            <label>Place</label>
+            <div class="input-wrapper">
+              <i class="fas fa-map-marker-alt"></i>
+              <select id="selPlace" name="selPlace" required>
+                <option value="">Select Place</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="form-group">
+            <label>Address</label>
+            <div class="input-wrapper">
+              <i class="fas fa-home"></i>
+              <textarea id="address" name="address" required></textarea>
+              <span class="validation-icon"></span>
+            </div>
+          </div>
+
+          <!-- Photo -->
+          <div class="form-group">
+            <label>Photo</label>
+            <div class="input-wrapper">
+              <i class="fas fa-image"></i>
+              <input
+                type="file"
+                id="photo"
+                name="photo"
+                accept="image/*"
+                required
+              />
+            </div>
+            <img
+              id="photoPreview"
+              style="
+                display: none;
+                width: 80px;
+                margin-top: 6px;
+                border-radius: 8px;
+              "
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="password" name="password" required />
+              <span class="validation-icon"></span>
+            </div>
+            <div class="password-strength"><span></span></div>
+          </div>
+
+          <button type="submit" class="btn-register">Create Account</button>
+          <div class="login-link">
+            Already have an account?
+            <a href="{% url 'guestapp:login' %}">Sign in</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+      // Dynamic Typing Animation
+      const titleText = "Create Account";
+      const subtitleTexts = [
+        "Join thousands of happy shoppers today",
+        "Start your SupermartTK journey",
+        "Shop smart, live better with SupermartTK",
+      ];
+      const typingTextEl = document.getElementById("typingText");
+      const subTypingEl = document.getElementById("subTypingText");
+
+      async function typeWriter(el, text, speed = 90) {
+        for (let i = 0; i < text.length; i++) {
+          el.textContent += text.charAt(i);
+          await new Promise((r) => setTimeout(r, speed));
+        }
+      }
+      async function eraseText(el, speed = 40) {
+        while (el.textContent.length > 0) {
+          el.textContent = el.textContent.slice(0, -1);
+          await new Promise((r) => setTimeout(r, speed));
+        }
+      }
+      async function loopSubtext() {
+        let i = 0;
+        while (true) {
+          await typeWriter(subTypingEl, subtitleTexts[i], 60);
+          await new Promise((r) => setTimeout(r, 2000));
+          await eraseText(subTypingEl, 40);
+          i = (i + 1) % subtitleTexts.length;
+        }
+      }
+      document.addEventListener("DOMContentLoaded", async () => {
+        await typeWriter(typingTextEl, titleText, 90);
+        loopSubtext();
+      });
+
+      // Dynamic Place Loading
+      function getPlace(districtId) {
+        $.ajax({
+          url: "{% url 'guestapp:get_places' %}",
+          data: { district_id: districtId },
+          success: function (html) {
+            $("#selPlace").html(html);
+          },
+        });
+      }
+
+      // ✅ Image Preview with Border
+      document.getElementById("photo").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        const img = document.getElementById("photoPreview");
+        if (file) {
+          img.src = URL.createObjectURL(file);
+          img.style.display = "block";
+          img.style.border = "3px solid var(--primary)";
+          img.style.boxShadow = "0 0 10px rgba(22,163,74,0.3)";
+        } else {
+          img.style.display = "none";
+          img.style.border = "none";
+          img.style.boxShadow = "none";
+        }
+      });
+
+      // Validation + Confetti + Toast
+      const regexMap = {
+        fullname: /^[A-Za-z\s]{3,}$/,
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        phone: /^[0-9]{10}$/,
+        username: /^[A-Za-z0-9_]{3,}$/,
+        address: /.{5,}/,
+        password: /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
+      };
+
+      Object.keys(regexMap).forEach((key) => {
+        const input = document.getElementById(key);
+        if (!input) return;
+        const wrapper = input.closest(".input-wrapper");
+        const icon = wrapper.querySelector(".validation-icon");
+        const regex = regexMap[key];
+
+        input.addEventListener("input", () => {
+          const val = input.value.trim();
+          if (val === "") {
+            wrapper.style.borderColor = "#e5e7eb";
+            icon.classList.remove("active", "valid", "invalid");
+            return;
+          }
+          if (regex.test(val)) {
+            wrapper.style.borderColor = "var(--success)";
+            wrapper.style.boxShadow = "0 0 0 3px rgba(22,163,74,0.25)";
+            icon.innerHTML = "<i class='fas fa-check'></i>";
+            icon.classList.add("active", "valid");
+            icon.classList.remove("invalid");
+          } else {
+            wrapper.style.borderColor = "var(--danger)";
+            wrapper.style.boxShadow = "0 0 0 3px rgba(220,38,38,0.15)";
+            icon.innerHTML = "<i class='fas fa-times'></i>";
+            icon.classList.add("active", "invalid");
+            icon.classList.remove("valid");
+          }
+        });
+      });
+
+      // Password Strength
+      const pass = document.getElementById("password");
+      const bar = document.querySelector(".password-strength span");
+      pass.addEventListener("input", () => {
+        const v = pass.value;
+        let s = 0;
+        if (v.length >= 8) s++;
+        if (/[A-Z]/.test(v)) s++;
+        if (/\d/.test(v)) s++;
+        if (/[^A-Za-z0-9]/.test(v)) s++;
+        const pct = (s / 4) * 100;
+        bar.style.width = pct + "%";
+        bar.style.background =
+          pct < 50
+            ? "var(--danger)"
+            : pct < 75
+            ? "var(--warning)"
+            : "var(--success)";
+      });
+
+      // ✅ Confetti + Dynamic Toast with Name
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          let allValid = true;
+          Object.keys(regexMap).forEach((key) => {
+            const input = document.getElementById(key);
+            if (input && !regexMap[key].test(input.value.trim()))
+              allValid = false;
+          });
+
+          if (allValid) {
+            const fullName = document.getElementById("fullname").value.trim();
+
+            // 🎉 Confetti
+            confetti({
+              particleCount: 200,
+              spread: 80,
+              origin: { y: 0.7 },
+              colors: ["#16a34a", "#22c55e", "#bbf7d0"],
+            });
+
+            // ✅ Toast
+            const toast = document.getElementById("toastMessage");
+            const toastText = document.getElementById("toastText");
+            toastText.textContent = `Welcome, ${fullName}! Account Created Successfully 🎉`;
+            toast.classList.add("show");
+
+            // Hide toast
+            setTimeout(() => {
+              toast.classList.remove("show");
+            }, 3500);
+
+            // Submit form
+            setTimeout(() => this.submit(), 1500);
+          } else {
+            alert("⚠️ Please fill all fields correctly.");
+          }
+        });
+    </script>
+  </body>
+</html>
+{% include 'main/includes/footer.html' %}

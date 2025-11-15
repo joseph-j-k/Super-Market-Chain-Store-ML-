@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartMart | Thank You</title>
+
+    <style>
+      /* === Global Reset === */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          Roboto, sans-serif;
+        background: linear-gradient(135deg, #a8c5d1 0%, #8fb4c5 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+        overflow: hidden;
+      }
+
+      .thankyou-container {
+        background: #ffffff;
+        border-radius: 20px;
+        max-width: 650px;
+        width: 100%;
+        padding: 50px 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+        text-align: center;
+        animation: fadeIn 0.8s ease;
+        position: relative;
+        z-index: 2;
+      }
+
+      @keyframes fadeIn {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .success-icon {
+        background: linear-gradient(135deg, #7ac29a, #48bb78);
+        color: #fff;
+        font-size: 3rem;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px auto;
+        box-shadow: 0 6px 18px rgba(72, 187, 120, 0.4);
+        animation: popIn 0.7s ease;
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0.6);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      h2 {
+        color: #2b4b5a;
+        font-size: 1.9rem;
+        margin-bottom: 10px;
+      }
+
+      p {
+        color: #4a5568;
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+      }
+
+      .discount-highlight {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #48bb78;
+      }
+
+      .summary-card {
+        background: #f7fafc;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        text-align: left;
+        margin-top: 15px;
+      }
+
+      .summary-card h3 {
+        font-size: 1.3rem;
+        color: #2d3748;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .summary-list {
+        list-style: none;
+      }
+
+      .summary-list li {
+        font-size: 1.05rem;
+        color: #4a5568;
+        padding: 8px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .summary-list li:last-child {
+        border-bottom: none;
+      }
+
+      .summary-list strong {
+        color: #2d3748;
+      }
+
+      .back-btn {
+        margin-top: 35px;
+        display: inline-block;
+        background: linear-gradient(135deg, #7a9fb0, #4f7a8a);
+        color: #ffffff;
+        padding: 12px 28px;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(122, 159, 176, 0.4);
+      }
+
+      .back-btn:hover {
+        background: linear-gradient(135deg, #8fb4c5, #6a9ab0);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(122, 159, 176, 0.5);
+      }
+
+      /* === Confetti Canvas === */
+      #confetti-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* === Responsive === */
+      @media (max-width: 768px) {
+        .thankyou-container {
+          padding: 30px 20px;
+        }
+
+        .summary-card {
+          padding: 20px;
+        }
+
+        h2 {
+          font-size: 1.5rem;
+        }
+
+        .summary-list li {
+          font-size: 0.95rem;
+        }
+
+        .back-btn {
+          font-size: 1rem;
+          padding: 10px 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="thankyou-container">
+      <div class="success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <h2>Thank you, {{ sale.customer_name }}!</h2>
+      <p>
+        Your feedback has been recorded successfully.<br />
+        You’ve earned a
+        <span class="discount-highlight">{{ discount }}%</span> discount on your
+        next purchase!
+      </p>
+
+      <div class="summary-card">
+        <h3>Booking Summary</h3>
+        <ul class="summary-list">
+          <li><strong>Product:</strong> {{ sale.product_name }}</li>
+          <li><strong>Quantity:</strong> {{ sale.quantity }}</li>
+          <li><strong>Unit Price:</strong> ₹{{ sale.unit_price }}</li>
+          <li><strong>Sales (after discount):</strong> ₹{{ sale.sales }}</li>
+          <li><strong>Profit:</strong> ₹{{ sale.profit }}</li>
+        </ul>
+      </div>
+
+      <a href="{% url 'adminapp:view_booking' %}" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+      </a>
+    </div>
+
+    <!-- 🎊 Confetti Animation Script -->
+    <script>
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      let confetti = [];
+
+      const resizeCanvas = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function randomColor() {
+        const colors = [
+          "#FF6B6B",
+          "#FFD93D",
+          "#6BCB77",
+          "#4D96FF",
+          "#FFB26B",
+          "#9D4EDD",
+        ];
+        return colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      function createConfetti() {
+        for (let i = 0; i < 200; i++) {
+          confetti.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            r: Math.random() * 6 + 3,
+            d: Math.random() * 2 + 1,
+            color: randomColor(),
+            tilt: Math.random() * 10 - 10,
+          });
+        }
+      }
+
+      function drawConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confetti.forEach((c) => {
+          ctx.beginPath();
+          ctx.fillStyle = c.color;
+          ctx.ellipse(c.x, c.y, c.r, c.r / 2, c.tilt, 0, 2 * Math.PI);
+          ctx.fill();
+        });
+        updateConfetti();
+      }
+
+      function updateConfetti() {
+        confetti.forEach((c) => {
+          c.y += c.d;
+          c.x += Math.sin(c.tilt / 10);
+          if (c.y > canvas.height) {
+            c.y = -10;
+            c.x = Math.random() * canvas.width;
+          }
+        });
+      }
+
+      function animate() {
+        drawConfetti();
+        requestAnimationFrame(animate);
+      }
+
+      createConfetti();
+      animate();
+
+      // 🎯 Auto redirect after 5 seconds
+      setTimeout(() => {
+        window.location.href = "{% url 'adminapp:view_booking' %}";
+      }, 5000);
+    </script>
+  </body>
+</html>
+
